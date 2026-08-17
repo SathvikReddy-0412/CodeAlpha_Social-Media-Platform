@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseSocial — Mini Social Platform</title>
+  <meta name="description" content="A mini social media platform featuring User Profiles, Posts & Comments, and a Like/Follow system.">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- RemixIcon CSS Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <!-- App Header / Top Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="brand" id="brandLogo">
+          <div class="brand-icon">
+            <i class="ri-pulse-fill"></i>
+          </div>
+          <span class="brand-name">Pulse<span>Social</span></span>
+        </div>
+
+        <!-- Top Header Navigation Menu -->
+        <nav class="header-nav">
+          <button class="nav-link active" data-view="all" id="homeNavBtn">
+            <i class="ri-home-5-fill"></i>
+            <span>Home</span>
+          </button>
+          <button class="nav-link" data-view="following" id="followingNavBtn">
+            <i class="ri-user-follow-line"></i>
+            <span>Following</span>
+          </button>
+          <button class="nav-link" data-view="profile" id="myProfileNavBtn">
+            <i class="ri-user-3-line"></i>
+            <span>My Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- New Post CTA Button -->
+        <button class="btn btn-primary header-create-btn" id="sidebarCreatePostBtn">
+          <i class="ri-add-line"></i>
+          <span>New Post</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Theme">
+          <i class="ri-moon-line" id="themeIcon"></i>
+        </button>
+
+        <!-- Direct Auth / Profile Container -->
+        <div id="authHeaderContainer">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Layout Container -->
+  <div class="app-layout">
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- View Header / Tabs -->
+      <div class="content-header">
+        <h2 id="viewTitle">Home Feed</h2>
+        <div class="feed-tabs" id="feedTabs">
+          <button class="feed-tab active" data-feed="all">All Posts</button>
+          <button class="feed-tab" data-feed="following">Following</button>
+        </div>
+      </div>
+
+      <!-- Profile Container (Shown when viewing profile) -->
+      <div id="profileContainer" class="profile-container hidden">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Create Post Composer -->
+      <div id="postComposerBox" class="card post-composer">
+        <div class="composer-header">
+          <img id="composerUserAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Avatar" class="avatar">
+          <div class="composer-input-wrapper">
+            <textarea id="postContentInput" placeholder="What's on your mind? Share thoughts, updates, or code..." rows="3" maxlength="300"></textarea>
+            
+            <!-- Image URL Input Container -->
+            <div id="imageUrlContainer" class="image-url-input-container hidden">
+              <input type="text" id="postImageUrlInput" placeholder="Paste image URL (e.g. https://...)" />
+              <button id="removeImageBtn" class="icon-btn-sm" title="Remove image"><i class="ri-close-line"></i></button>
+            </div>
+            
+            <!-- Image Preview Box -->
+            <div id="postImagePreview" class="post-image-preview hidden">
+              <img id="previewImg" src="" alt="Media Preview">
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-footer">
+          <div class="composer-tools">
+            <button id="toggleImageUrlBtn" class="tool-btn" title="Add Image URL">
+              <i class="ri-image-add-line"></i>
+              <span>Add Image</span>
+            </button>
+          </div>
+
+          <button id="submitPostBtn" class="btn btn-primary">
+            <span>Post</span>
+            <i class="ri-send-plane-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts List Feed Container -->
+      <div id="postsFeedContainer" class="posts-feed-container">
+        <!-- Rendered dynamically by JS -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading posts...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar Widget: Who to Follow -->
+    <aside class="sidebar-right">
+      <div class="widget card">
+        <div class="widget-header">
+          <h3><i class="ri-user-add-line"></i> Who to Follow</h3>
+        </div>
+        <div class="widget-content" id="suggestedUsersList">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <footer class="sidebar-footer">
+        <p>&copy; 2026 PulseSocial Platform — CodeAlpha Task 2</p>
+      </footer>
+    </aside>
+
+  </div>
+
+  <!-- Modal: Auth (Login / Register) -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthModalBtn"><i class="ri-close-line"></i></button>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTabBtn">Log In</button>
+        <button class="modal-tab" id="registerTabBtn">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Username or Email</label>
+          <input type="text" id="loginUsername" placeholder="e.g. alex_dev" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Alex Rivera" required>
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="e.g. alex_dev" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="alex@pulse.io" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Minimum 6 characters" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Profile -->
+  <div id="editProfileModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700;"><i class="ri-edit-box-line"></i> Edit Profile</h3>
+        <button class="modal-close" id="closeEditProfileModalBtn" style="position: static;"><i class="ri-close-line"></i></button>
+      </div>
+
+      <form id="editProfileForm">
+        <div class="form-group">
+          <label for="editName">Display Name</label>
+          <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editBio">Bio</label>
+          <textarea id="editBio" rows="3" maxlength="200" placeholder="Tell the world about yourself..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="editAvatar">Avatar Image URL</label>
+          <input type="text" id="editAvatar" placeholder="https://...">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEditProfileBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Image Lightbox Preview -->
+  <div id="lightboxModal" class="modal-overlay hidden">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="closeLightboxBtn"><i class="ri-close-line"></i></button>
+      <img id="lightboxImg" src="" alt="Enlarged Post Photo">
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/state.js"></script>
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "pulse-social-media",
+  "version": "1.0.0",
+  "description": "A feature-rich mini social media platform built with Node.js, Express, SQLite, HTML5, CSS3, and Vanilla JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node db/seed.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "social-media",
+    "express",
+    "sqlite",
+    "javascript"
+  ],
+  "author": "CodeAlpha Developer",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}
